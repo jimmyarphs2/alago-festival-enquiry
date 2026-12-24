@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alago Festival & Camp — Project Enquiry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0B1014;
+      --bone: #F7F5F0;
+      --warm: #E8E0D4;
+      --amber: #C47A3A;
+      --amber-soft: #E4A04A;
+      --celadon: #5A9E8B;
+      --surface: #151C22;
+      --muted: #6B7280;
+      --border: #E5E0D8;
+      --white: #FFFFFF;
+      --shadow: 0 4px 24px rgba(11, 16, 20, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bone);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-top: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--warm);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .badge span {
+      width: 6px;
+      height: 6px;
+      background: var(--amber);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(28px, 6vw, 36px);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .progress-wrap {
+      margin-bottom: 32px;
+    }
+
+    .progress-bar {
+      height: 3px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--ink);
+      border-radius: 3px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 14.28%;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .step {
+      display: none;
+      padding: 36px 28px 32px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-number {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--amber);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .step h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .step-desc {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .field {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 7px;
+      color: var(--ink);
+    }
+
+    .optional {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      background: var(--white);
+      color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(11, 16, 20, 0.06);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option {
+      position: relative;
+    }
+
+    .option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin: 0;
+      font-weight: 400;
+      font-size: 14.5px;
+    }
+
+    .option input:checked + label {
+      border-color: var(--ink);
+      background: #FAFAF8;
+    }
+
+    .option label:hover {
+      border-color: #C5BDB0;
+    }
+
+    .check {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #C5BDB0;
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .option input:checked + label .check {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .option input:checked + label .check::after {
+      content: '';
+      width: 5px;
+      height: 9px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
+    }
+
+    .option.radio .check {
+      border-radius: 50%;
+    }
+
+    .option.radio input:checked + label .check::after {
+      width: 8px;
+      height: 8px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      transform: none;
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: white;
+      padding: 14px 24px;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background: #1a2229;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--muted);
+      padding: 14px 18px;
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bone);
+      color: var(--ink);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: white;
+      padding: 16px 24px;
+      width: 100%;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1ebe57;
+      transform: translateY(-1px);
+    }
+
+    .summary-box {
+      background: var(--bone);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      max-height: 280px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+    }
+
+    .final-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      background: #E8F5E9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 24px 16px 60px;
+      }
+      .step {
+        padding: 28px 20px 24px;
+      }
+      .actions {
+        flex-direction: column-reverse;
+      }
+      .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="badge"><span></span> Project Enquiry</div>
+      <h1>Alago Festival & Camp</h1>
+      <p class="subtitle">Help us understand exactly what you need for the AI promotional video so we can deliver something beautiful.</p>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-text">
+        <span id="stepLabel">Step 1 of 7</span>
+        <span id="percentLabel">14%</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step active" data-step="1">
+        <div class="step-number">Step 1</div>
+        <h2>About the Event</h2>
+        <p class="step-desc">Basic details so we understand the context of the festival and camp.</p>
+        <div class="field">
+          <label>Full event name</label>
+          <input type="text" id="eventName" placeholder="e.g. Alago Festival & Camp 2027" value="Alago Festival & Camp">
+        </div>
+        <div class="field">
+          <label>Event dates <span class="optional">(if known)</span></label>
+          <input type="text" id="eventDates" placeholder="e.g. 15–18 March 2027">
+        </div>
+        <div class="field">
+          <label>Location / Venue</label>
+          <input type="text" id="location" placeholder="City, state or specific venue">
+        </div>
+        <div class="field">
+          <label>What is the main purpose of the festival & camp?</label>
+          <textarea id="eventPurpose" placeholder="Cultural celebration, youth camp, community gathering, tourism, etc."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn-primary" onclick="nextStep()">Continue →</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="step-number">Step 2</div>
+        <h2>Video Goals</h2>
+        <p class="step-desc">What should this promotional video achieve?</p>
+        <div class="field">
+          <label>Primary goal of the video</label>
+          <div class="options">
+            <div class="option radio">
+              <input type="radio" name="goal" id="g1" value="Awareness — introduce the festival to new audiences">
+              <label for="g1"><span class="check"></span> Awareness — introduce the festival to new audiences</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="goal" id="g2" value="Ticket / Registration sales">
+              <label for="g2"><span class="check"></span> Drive ticket sales or camp registrations</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="goal" id="g3" value="Sponsor attraction">
+              <label for="g3"><span class="check"></span> Attract sponsors or partners</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="goal" id="g4" value="Hype / Atmosphere preview">
+              <label for="g4"><span class="check"></span> Create excitement and show the atmosphere</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="goal" id="g5" value="Other">
+              <label for="g5"><span class="check"></span> Other (tell us below)</label>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Any extra notes on the goal <span class="optional">(optional)</span></label>
+          <textarea id="goalNotes" placeholder="Anything specific you want people to feel or do after watching..."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn-secondary" onclick="prevStep()">← Back</button>
+          <button class="btn-primary" onclick="nextStep()">Continue →</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="step-number">Step 3</div>
+        <h2>Video Style & Feel</h2>
+        <p class="step-desc">Help us match the mood and aesthetic you want.</p>
+        <div class="field">
+          <label>Desired overall mood (select all that apply)</label>
+          <div class="options">
+            <div class="option">
+              <input type="checkbox" id="m1" value="Cinematic & emotional">
+              <label for="m1"><span class="check"></span> Cinematic & emotional</label>
+            </div>
+            <div class="option">
+              <input type="checkbox" id="m2" value="Energetic & vibrant">
+              <label for="m2"><span class="check"></span> Energetic & vibrant</label>
+            </div>
+            <div class="option">
+              <input type="checkbox" id="m3" value="Cultural & authentic">
+              <label for="m3"><span class="check"></span> Cultural & authentic</label>
+            </div>
+            <div class="option">
+              <input type="checkbox" id="m4" value="Warm & community-focused">
+              <label for="m4"><span class="check"></span> Warm & community-focused</label>
+            </div>
+            <div class="option">
+              <input type="checkbox" id="m5" value="Modern & sleek">
+              <label for="m5"><span class="check"></span> Modern & sleek</label>
+            </div>
+            <div class="option">
+              <input type="checkbox" id="m6" value="Dreamy / aspirational">
+              <label for="m6"><span class="check"></span> Dreamy / aspirational</label>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Preferred colour palette or references <span class="optional">(optional)</span></label>
+          <textarea id="colours" placeholder="e.g. earth tones, warm sunset, traditional textiles, or share Instagram links..."></textarea>
+        </div>
+        <div class="field">
+          <label>Ideal video length</label>
+          <div class="options">
+            <div class="option radio">
+              <input type="radio" name="length" id="l1" value="15–30 seconds (social cut)">
+              <label for="l1"><span class="check"></span> 15–30 seconds (quick social cut)</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="length" id="l2" value="45–60 seconds">
+              <label for="l2"><span class="check"></span> 45–60 seconds</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="length" id="l3" value="90–120 seconds">
+              <label for="l3"><span class="check"></span> 90–120 seconds (full promo)</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="length" id="l4" value="Not sure yet">
+              <label for="l4"><span class="check"></span> Not sure yet — advise us</label>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-secondary" onclick="prevStep()">← Back</button>
+          <button class="btn-primary" onclick="nextStep()">Continue →</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div class="step-number">Step 4</div>
+        <h2>Script & Scenes</h2>
+        <p class="step-desc">You mentioned a script exists. Help us understand the sequence.</p>
+        <div class="field">
+          <label>Do you already have a written script or scene list?</label>
+          <div class="options">
+            <div class="option radio">
+              <input type="radio" name="hasScript" id="s1" value="Yes — we have a script">
+              <label for="s1"><span class="check"></span> Yes — we have a script / scene breakdown</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="hasScript" id="s2" value="Partial — some ideas only">
+              <label for="s2"><span class="check"></span> Partial — we have some ideas / key moments</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="hasScript" id="s3" value="No — need help developing it">
+              <label for="s3"><span class="check"></span> No — we need help creating the concept</label>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Key scenes or moments you want included</label>
+          <textarea id="keyScenes" placeholder="e.g. opening aerial of the camp, cultural performances, people arriving, evening fire, closing call-to-action..."></textarea>
+        </div>
+        <div class="field">
+          <label>Any must-have shots or messages?</label>
+          <textarea id="mustHave" placeholder="Logo reveal, specific slogan, sponsor logos, particular cultural elements..."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn-secondary" onclick="prevStep()">← Back</button>
+          <button class="btn-primary" onclick="nextStep()">Continue →</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="5">
+        <div class="step-number">Step 5</div>
+        <h2>Assets & Footage</h2>
+        <p class="step-desc">What materials will be available for us to work with?</p>
+        <div class="field">
+          <label>Scene images status</label>
+          <div class="options">
+            <div class="option radio">
+              <input type="radio" name="images" id="i1" value="Ready now">
+              <label for="i1"><span class="check"></span> Ready now — we can share them</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="images" id="i2" value="Coming soon">
+              <label for="i2"><span class="check"></span> Coming soon (within 1–2 weeks)</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="images" id="i3" value="Not yet planned">
+              <label for="i3"><span class="check"></span> Not yet planned — we need guidance</label>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Last year’s real footage</label>
+          <div class="options">
+            <div class="option radio">
+              <input type="radio" name="footage" id="f1" value="Yes — available">
+              <label for="f1"><span class="check"></span> Yes — we have footage we can share</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="footage" id="f2" value="Limited clips only">
+              <label for="f2"><span class="check"></span> Limited clips only</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="footage" id="f3" value="No previous footage">
+              <label for="f3"><span class="check"></span> No previous footage available</label>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Other assets available? <span class="optional">(logos, brand guidelines, music preferences, etc.)</span></label>
+          <textarea id="otherAssets" placeholder="List anything helpful we should know about..."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn-secondary" onclick="prevStep()">← Back</button>
+          <button class="btn-primary" onclick="nextStep()">Continue →</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="6">
+        <div class="step-number">Step 6</div>
+        <h2>Timeline & Practical</h2>
+        <p class="step-desc">So we can plan the production properly.</p>
+        <div class="field">
+          <label>Ideal delivery date for the final video</label>
+          <input type="text" id="deadline" placeholder="e.g. 10 February 2027 or 'as soon as possible'">
+        </div>
+        <div class="field">
+          <label>How will the video mainly be used?</label>
+          <div class="options">
+            <div class="option">
+              <input type="checkbox" id="u1" value="Instagram / TikTok / Reels">
+              <label for="u1"><span class="check"></span> Instagram / TikTok / Reels</label>
+            </div>
+            <div class="option">
+              <input type="checkbox" id="u2" value="YouTube / Facebook">
+              <label for="u2"><span class="check"></span> YouTube / Facebook</label>
+            </div>
+            <div class="option">
+              <input type="checkbox" id="u3" value="Website / landing page">
+              <label for="u3"><span class="check"></span> Website / landing page</label>
+            </div>
+            <div class="option">
+              <input type="checkbox" id="u4" value="WhatsApp / status / broadcast">
+              <label for="u4"><span class="check"></span> WhatsApp / status / broadcast lists</label>
+            </div>
+            <div class="option">
+              <input type="checkbox" id="u5" value="Event screens / presentations">
+              <label for="u5"><span class="check"></span> Event screens / presentations</label>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Budget range <span class="optional">(helps us scope correctly — optional but useful)</span></label>
+          <div class="options">
+            <div class="option radio">
+              <input type="radio" name="budget" id="b1" value="Under ₦150k">
+              <label for="b1"><span class="check"></span> Under ₦150,000</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="budget" id="b2" value="₦150k – ₦350k">
+              <label for="b2"><span class="check"></span> ₦150,000 – ₦350,000</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="budget" id="b3" value="₦350k – ₦700k">
+              <label for="b3"><span class="check"></span> ₦350,000 – ₦700,000</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="budget" id="b4" value="Above ₦700k or flexible">
+              <label for="b4"><span class="check"></span> Above ₦700,000 or flexible</label>
+            </div>
+            <div class="option radio">
+              <input type="radio" name="budget" id="b5" value="Prefer to discuss privately">
+              <label for="b5"><span class="check"></span> Prefer to discuss privately</label>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-secondary" onclick="prevStep()">← Back</button>
+          <button class="btn-primary" onclick="nextStep()">Continue →</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="7">
+        <div class="step-number">Step 7</div>
+        <h2>Your Details</h2>
+        <p class="step-desc">So we know who to follow up with.</p>
+        <div class="field">
+          <label>Your full name</label>
+          <input type="text" id="contactName" placeholder="Full name">
+        </div>
+        <div class="field">
+          <label>Role / Organisation</label>
+          <input type="text" id="role" placeholder="e.g. Festival Director, Deodora Produções">
+        </div>
+        <div class="field">
+          <label>WhatsApp number <span class="optional">(preferred)</span></label>
+          <input type="tel" id="whatsapp" placeholder="+234 ...">
+        </div>
+        <div class="field">
+          <label>Email <span class="optional">(optional)</span></label>
+          <input type="email" id="email" placeholder="you@email.com">
+        </div>
+        <div class="field">
+          <label>Anything else we should know?</label>
+          <textarea id="extraNotes" placeholder="Timelines, stakeholders, previous experience with AI video, specific concerns..."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn-secondary" onclick="prevStep()">← Back</button>
+          <button class="btn-primary" onclick="showSummary()">Review & Send →</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="8">
+        <div class="success-icon">✓</div>
+        <h2 style="text-align:center; margin-bottom:8px;">Almost done</h2>
+        <p class="step-desc" style="text-align:center;">Review the summary below, then tap the button to open WhatsApp with everything ready to send.</p>
+        <div class="summary-box" id="summaryBox"></div>
+        <button class="btn-whatsapp" id="whatsappBtn" onclick="sendWhatsApp()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Open WhatsApp & Send Enquiry
+        </button>
+        <p class="final-note">
+          This will open WhatsApp with a pre-filled message containing all your answers.<br>
+          Just hit send to share it with us.
+        </p>
+        <div class="actions" style="justify-content:center;">
+          <button class="btn-secondary" onclick="goToStep(7)">← Edit answers</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Prepared for <strong>Alago Festival & Camp</strong><br>
+      Aesthetic Ads · First project briefing
+    </footer>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 7;
+
+    function updateProgress() {
+      const pct = Math.round((currentStep / totalSteps) * 100);
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('stepLabel').textContent = currentStep <= 7 ? `Step ${currentStep} of ${totalSteps}` : 'Complete';
+      document.getElementById('percentLabel').textContent = currentStep <= 7 ? pct + '%' : '100%';
+    }
+
+    function showStep(n) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      const el = document.querySelector(`.step[data-step="${n}"]`);
+      if (el) el.classList.add('active');
+      currentStep = n;
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextStep() {
+      if (currentStep < 7) showStep(currentStep + 1);
+    }
+
+    function prevStep() {
+      if (currentStep > 1) showStep(currentStep - 1);
+    }
+
+    function goToStep(n) {
+      showStep(n);
+    }
+
+    function getChecked(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : '—';
+    }
+
+    function getMulti(ids) {
+      return ids.filter(id => document.getElementById(id)?.checked)
+                .map(id => document.getElementById(id).value)
+                .join(', ') || '—';
+    }
+
+    function val(id) {
+      return document.getElementById(id)?.value.trim() || '—';
+    }
+
+    function buildSummary() {
+      const lines = [
+        `*ALAGO FESTIVAL & CAMP — AI VIDEO ENQUIRY*`,
+        ``,
+        `*1. EVENT*`,
+        `Name: ${val('eventName')}`,
+        `Dates: ${val('eventDates')}`,
+        `Location: ${val('location')}`,
+        `Purpose: ${val('eventPurpose')}`,
+        ``,
+        `*2. VIDEO GOAL*`,
+        `${getChecked('goal')}`,
+        `Notes: ${val('goalNotes')}`,
+        ``,
+        `*3. STYLE & LENGTH*`,
+        `Mood: ${getMulti(['m1','m2','m3','m4','m5','m6'])}`,
+        `Colours / refs: ${val('colours')}`,
+        `Length: ${getChecked('length')}`,
+        ``,
+        `*4. SCRIPT & SCENES*`,
+        `Script status: ${getChecked('hasScript')}`,
+        `Key scenes: ${val('keyScenes')}`,
+        `Must-haves: ${val('mustHave')}`,
+        ``,
+        `*5. ASSETS*`,
+        `Scene images: ${getChecked('images')}`,
+        `Last year footage: ${getChecked('footage')}`,
+        `Other assets: ${val('otherAssets')}`,
+        ``,
+        `*6. TIMELINE & USE*`,
+        `Deadline: ${val('deadline')}`,
+        `Main use: ${getMulti(['u1','u2','u3','u4','u5'])}`,
+        `Budget range: ${getChecked('budget')}`,
+        ``,
+        `*7. CONTACT*`,
+        `Name: ${val('contactName')}`,
+        `Role: ${val('role')}`,
+        `WhatsApp: ${val('whatsapp')}`,
+        `Email: ${val('email')}`,
+        `Extra notes: ${val('extraNotes')}`,
+        ``,
+        `_Sent via project enquiry form_`
+      ];
+      return lines.join('\n');
+    }
+
+    function showSummary() {
+      const summary = buildSummary();
+      document.getElementById('summaryBox').textContent = summary;
+      showStep(8);
+    }
+
+    function sendWhatsApp() {
+      const text = encodeURIComponent(buildSummary());
+      const yourNumber = '2349137848373';
+      const url = `https://wa.me/${yourNumber}?text=${text}`;
+      window.open(url, '_blank');
+    }
+
+    updateProgress();
+  </script>
+</body>
+</html>
